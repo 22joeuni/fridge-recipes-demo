@@ -379,6 +379,14 @@ const RECIPES = [
 ];
 
 /* ---------- أدوات مساعدة ---------- */
+// صياغة المدة بالعربي: 1 دقيقة / دقيقتين / 7 دقايق / 12 دقيقة
+function dur(n) {
+  if (n === 1) return "دقيقة";
+  if (n === 2) return "دقيقتين";
+  if (n >= 3 && n <= 10) return "دقايق";
+  return "دقيقة";
+}
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 
@@ -559,7 +567,7 @@ function renderCards() {
     h3.textContent = r.name;
     const meta = document.createElement("div");
     meta.className = "card-meta";
-    meta.appendChild(metaPill("⏱ " + r.time + " دقيقة"));
+    meta.appendChild(metaPill("⏱ " + r.time + " " + dur(r.time)));
     meta.appendChild(metaPill(r.ingredients.length + " مكونات"));
     meta.appendChild(metaPill(r.heat, m.full));
     const note = document.createElement("p");
@@ -604,7 +612,7 @@ function renderRecipe(id) {
 
   const meta = document.createElement("div");
   meta.className = "recipe-meta";
-  meta.appendChild(metaPill("⏱ " + r.time + " دقيقة"));
+  meta.appendChild(metaPill("⏱ " + r.time + " " + dur(r.time)));
   meta.appendChild(metaPill("👥 " + r.servings + " أفراد"));
   meta.appendChild(metaPill("🔥 " + r.heat, m.full));
 
@@ -652,7 +660,7 @@ function renderRecipe(id) {
   heat.className = "heat-box";
   heat.innerHTML =
     '<span class="ico" aria-hidden="true">🔥</span><div><h4>الحرارة: ' +
-    r.heat + " · " + r.time + " دقيقة</h4><p>" + r.heatNote + "</p></div>";
+    r.heat + " · " + r.time + " " + dur(r.time) + "</h4><p>" + r.heatNote + "</p></div>";
 
   const tip = document.createElement("p");
   tip.className = "tip";

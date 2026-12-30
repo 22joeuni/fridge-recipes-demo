@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EF">
+<title>ثلاجتي — وصفات من اللي عندك</title>
+<meta name="description" content="اكتب المكونات اللي في ثلاجتك، والموقع يقترح عليك ٣ وصفات تعملها بسرعة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231F5F4B'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">🍳</span>
+    <div class="brand-text">
+      <h1>ثلاجتي</h1>
+      <p>وصفات من اللي عندك في البيت</p>
+    </div>
+  </div>
+  <span class="demo-pill">نسخة تجريبية</span>
+</header>
+
+<main id="app">
+
+  <!-- ===== شاشة إدخال المكونات ===== -->
+  <section class="view" id="view-input">
+    <h2 class="lead">عندك إيه في الثلاجة؟</h2>
+    <p class="sub">اكتب المكونات اللي متوفرة عندك، وأنا أقترح عليك ٣ وصفات تعملها دلوقتي.</p>
+
+    <form id="ing-form" autocomplete="off">
+      <div class="input-row">
+        <input id="ing-input" type="text" inputmode="text" placeholder="مثال: بيض" aria-label="اكتب مكوّن">
+        <button type="submit" class="add-btn" aria-label="إضافة مكوّن">+</button>
+      </div>
+      <div class="chips suggestions" id="suggestions" aria-label="اقتراحات مكونات"></div>
+    </form>
+
+    <div class="selected-wrap" id="selected-wrap" hidden>
+      <div class="selected-head">
+        <span>المكونات اللي عندك</span>
+        <button type="button" class="link-btn" id="clear-all">مسح الكل</button>
+      </div>
+      <div class="chips selected" id="selected"></div>
+    </div>
+
+    <button id="go" class="primary" disabled>اقترح لي وصفات</button>
+    <p class="hint">أقل حاجة مكوّن واحد. كل ما تكتب أكتر، الاقتراح يبقى أدق.</p>
+  </section>
+
+  <!-- ===== شاشة النتائج ===== -->
+  <section class="view hidden" id="view-results">
+    <div class="results-head">
+      <button class="back" id="back-to-input" aria-label="رجوع">‹</button>
+      <div>
+        <h2 id="results-title">٣ وصفات تعملها دلوقتي</h2>
+        <p class="sub" id="results-sub"></p>
+      </div>
+    </div>
+
+    <div class="chips selected small" id="results-chips"></div>
+
+    <div class="actions">
+      <button class="action" id="btn-fewer">
+        <span class="action-icon" aria-hidden="true">🧺</span>
+        <span class="action-label">مكونات أقل</span>
+      </button>
+      <button class="action" id="btn-dice">
+        <span class="action-icon dice" aria-hidden="true">🎲</span>
+        <span class="action-label">غيّر الاقتراح</span>
+      </button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ===== صفحة الوصفة ===== -->
+  <section class="view hidden" id="view-recipe">
+    <div class="recipe-top">
+      <button class="back" id="back-to-results" aria-label="رجوع">‹</button>
+      <span class="recipe-top-label">الوصفة</span>
+    </div>
+    <div id="recipe-body"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>ثلاجتي</span> · ديمو تجريبي — الاقتراحات من قاعدة بيانات محلية، مفيش بيانات بتتحفظ.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
